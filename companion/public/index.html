@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>StreamBox TV Companion</title>
+  <style>
+    :root {
+      --bg: #0B0F17;
+      --surface: #141A26;
+      --surface-high: #1E2636;
+      --border: #2A3346;
+      --accent: #3D7BFF;
+      --accent-hover: #538BFF;
+      --text: #E6EAF2;
+      --dim: #9AA4B8;
+      --success: #3DDC97;
+      --error: #FF6B6B;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 28px 18px 60px;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--accent);
+      display: grid;
+      place-items: center;
+    }
+    .logo svg { width: 22px; height: 22px; fill: #fff; }
+    h1 { margin: 0; font-size: 1.25rem; }
+    h2 { margin: 0 0 8px; font-size: 1.05rem; }
+    .sub { color: var(--dim); font-size: 0.9rem; margin: 0; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    label {
+      display: block;
+      color: var(--dim);
+      font-size: 0.85rem;
+      margin: 12px 0 4px;
+    }
+    input, select {
+      width: 100%;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 11px 13px;
+      font-size: 1rem;
+      outline: none;
+    }
+    input:focus, select:focus { border-color: var(--accent); }
+    .code-input {
+      text-transform: uppercase;
+      letter-spacing: 0.22em;
+      font-size: 1.35rem;
+      text-align: center;
+      font-weight: 700;
+    }
+    button, .btn-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 9px;
+      padding: 11px 18px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    button:hover, .btn-link:hover { background: var(--accent-hover); }
+    button:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-ghost {
+      background: var(--surface-high);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-danger {
+      background: transparent;
+      color: var(--error);
+      border: 1px solid #4A2429;
+      padding: 6px 12px;
+      font-size: 0.85rem;
+    }
+    .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-top: 14px; }
+    .status {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      display: none;
+    }
+    .status.show { display: block; }
+    .status.ok { background: rgba(61,220,151,0.12); color: var(--success); border: 1px solid rgba(61,220,151,0.3); }
+    .status.err { background: rgba(255,107,107,0.12); color: var(--error); border: 1px solid rgba(255,107,107,0.3); }
+    .profile-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 12px;
+      border-radius: 10px;
+      background: var(--surface-high);
+      margin-top: 10px;
+    }
+    .profile-meta { min-width: 0; }
+    .profile-title { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .profile-url { color: var(--dim); font-size: 0.82rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 420px; }
+    .hidden { display: none !important; }
+    .note { color: var(--dim); font-size: 0.82rem; margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </div>
+        <div>
+          <h1>StreamBox TV</h1>
+          <p class="sub">Link your TV &amp; manage cloud playlists</p>
+        </div>
+      </div>
+      <div id="auth-bar">
+        <button id="btn-signin" type="button">Sign in with Google</button>
+        <button id="btn-signout" type="button" class="btn-ghost hidden">Sign out</button>
+      </div>
+    </header>
+
+    <div id="embedded-fallback" class="card hidden">
+      <p class="sub">Sign-in popups may be blocked inside an embedded browser preview.</p>
+      <div class="row">
+        <a id="open-browser-link" class="btn-link" target="_blank" rel="noopener noreferrer">Open in Browser to Sign In</a>
+      </div>
+    </div>
+
+    <section class="card">
+      <h2>1. Link your Android TV / Fire TV</h2>
+      <p class="sub">Enter the 6-character code shown on your TV screen, then tap Link TV.</p>
+      <label for="pair-code">TV pairing code</label>
+      <input id="pair-code" class="code-input" type="text" maxlength="7" autocomplete="off" placeholder="ABC123" />
+      <div class="row">
+        <button id="btn-link" type="button">Link TV with Google</button>
+      </div>
+      <div id="pair-status" class="status" role="status"></div>
+    </section>
+
+    <section class="card">
+      <h2>2. Cloud playlists</h2>
+      <p class="sub" id="playlists-subtitle">Sign in with Google to view, add, or remove playlists synced across your TVs.</p>
+
+      <div id="playlists-signed-in" class="hidden">
+        <div id="user-pill" class="note" style="margin-top:4px; margin-bottom:10px;"></div>
+        <div id="profiles-list"></div>
+
+        <hr style="border:none; border-top:1px solid var(--border); margin:20px 0;" />
+        <h2 style="font-size:0.98rem;">Add a playlist</h2>
+        <form id="add-profile-form">
+          <label for="pf-name">Playlist name</label>
+          <input id="pf-name" type="text" maxlength="120" required placeholder="Living room" />
+          <label for="pf-type">Type</label>
+          <select id="pf-type">
+            <option value="XTREAM">Xtream Codes</option>
+            <option value="M3U_URL">M3U / M3U8 URL</option>
+          </select>
+          <label for="pf-url" id="pf-url-label">Server URL</label>
+          <input id="pf-url" type="url" maxlength="2048" required placeholder="http://example.com:8080" />
+          <div id="pf-user-wrap">
+            <label for="pf-user">Xtream username</label>
+            <input id="pf-user" type="text" maxlength="200" placeholder="username" />
+          </div>
+          <label for="pf-epg">EPG / XMLTV URL (optional)</label>
+          <input id="pf-epg" type="url" maxlength="2048" placeholder="http://example.com/xmltv.php" />
+          <p class="note">For security, Xtream passwords are never uploaded to the cloud. You'll enter the password once on each TV.</p>
+          <div class="row">
+            <button type="submit" id="btn-save-profile">Save playlist to cloud</button>
+          </div>
+          <div id="profile-status" class="status" role="status"></div>
+        </form>
+      </div>
+    </section>
+
+    <p class="note">StreamBox is a media player only and includes no channels or content.</p>
+  </div>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

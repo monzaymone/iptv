@@ -1,0 +1,176 @@
+{
+  "entities": {
+    "SyncedProfile": {
+      "title": "Synced Playlist Profile",
+      "description": "Metadata for an M3U URL or Xtream Codes playlist synced across a user's TV devices. Passwords are NEVER stored in the cloud.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID owning this profile (matches path {userId}). Immutable.",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "id": {
+          "type": "string",
+          "description": "Profile ID (matches document ID {profileId}). Immutable.",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "name": {
+          "type": "string",
+          "description": "Display name of the playlist profile.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "type": {
+          "type": "string",
+          "description": "Source type (local M3U files are not synced).",
+          "enum": ["M3U_URL", "XTREAM"]
+        },
+        "url": {
+          "type": "string",
+          "description": "HTTP(S) M3U playlist URL or Xtream server base URL.",
+          "minLength": 1,
+          "maxLength": 2048,
+          "pattern": "^https?://.*"
+        },
+        "username": {
+          "type": "string",
+          "description": "Xtream username, or empty string for M3U_URL.",
+          "maxLength": 200
+        },
+        "epgUrl": {
+          "type": "string",
+          "description": "Optional XMLTV EPG URL, or empty string.",
+          "maxLength": 2048
+        },
+        "createdAt": {
+          "type": "integer",
+          "description": "Unix epoch millis when created. Immutable.",
+          "minimum": 0
+        },
+        "updatedAt": {
+          "type": "integer",
+          "description": "Unix epoch millis when last updated.",
+          "minimum": 0
+        }
+      },
+      "required": ["ownerId", "id", "name", "type", "url", "username", "epgUrl", "createdAt", "updatedAt"]
+    },
+    "SyncedFavorite": {
+      "title": "Synced Favorite",
+      "description": "A favorited live channel, movie, or series item within a playlist profile.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID owning this favorite (matches path {userId}). Immutable.",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "profileId": {
+          "type": "string",
+          "description": "ID of the parent profile. Immutable.",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "kind": {
+          "type": "string",
+          "description": "Type of favorited item. Immutable.",
+          "enum": ["LIVE", "MOVIE", "SERIES"]
+        },
+        "itemKey": {
+          "type": "string",
+          "description": "Stable item key within the profile. Immutable.",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "addedAt": {
+          "type": "integer",
+          "description": "Unix epoch millis when favorited.",
+          "minimum": 0
+        }
+      },
+      "required": ["ownerId", "profileId", "kind", "itemKey", "addedAt"]
+    },
+    "SyncedProgress": {
+      "title": "Synced Watch Progress",
+      "description": "Playback position for a movie or episode within a playlist profile.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID owning this watch progress (matches path {userId}). Immutable.",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "profileId": {
+          "type": "string",
+          "description": "ID of the parent profile. Immutable.",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "itemKey": {
+          "type": "string",
+          "description": "Stable movie or episode key within the profile. Immutable.",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "kind": {
+          "type": "string",
+          "description": "VOD item type. Immutable.",
+          "enum": ["MOVIE", "EPISODE"]
+        },
+        "title": {
+          "type": "string",
+          "description": "Display title of the movie or episode.",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "image": {
+          "type": "string",
+          "description": "Poster or thumbnail URL, or empty string.",
+          "maxLength": 2048
+        },
+        "seriesKey": {
+          "type": "string",
+          "description": "Parent series key for episodes, or empty string.",
+          "maxLength": 200
+        },
+        "positionMs": {
+          "type": "integer",
+          "description": "Playback position in milliseconds.",
+          "minimum": 0,
+          "maximum": 864000000
+        },
+        "durationMs": {
+          "type": "integer",
+          "description": "Total duration in milliseconds.",
+          "minimum": 0,
+          "maximum": 864000000
+        },
+        "updatedAt": {
+          "type": "integer",
+          "description": "Unix epoch millis when last updated.",
+          "minimum": 0
+        }
+      },
+      "required": ["ownerId", "profileId", "itemKey", "kind", "title", "image", "seriesKey", "positionMs", "durationMs", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/profiles/{profileId}": {
+      "schema": "SyncedProfile",
+      "description": "Owner-private synced playlist profiles (passwords excluded)."
+    },
+    "/users/{userId}/favorites/{favId}": {
+      "schema": "SyncedFavorite",
+      "description": "Owner-private synced favorites per profile."
+    },
+    "/users/{userId}/progress/{progId}": {
+      "schema": "SyncedProgress",
+      "description": "Owner-private synced VOD watch progress per profile."
+    }
+  }
+}

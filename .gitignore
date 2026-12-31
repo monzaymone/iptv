@@ -1,0 +1,49 @@
+# Gradle & Android build outputs
+.gradle/
+.kotlin/
+build/
+**/build/
+local.properties
+
+# Keep Gradle Wrapper JAR tracked
+!gradle/wrapper/gradle-wrapper.jar
+
+# Node / Companion web service & caches
+node_modules/
+**/node_modules/
+companion/public/app.js
+*.map
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.npm/
+.cache/
+
+# Environment variables & secrets
+.env
+.env.*
+.env*
+!.env.example
+firebase-applet-config.json
+companion/firebase-applet-config.json
+.firebaserc
+google-services.json
+*service-account*.json
+*credentials*.json
+
+# Signing keys & packaged binaries
+*.keystore
+*.jks
+keystore.properties
+*.apk
+*.aab
+*.ap_
+*.dex
+
+# IDE & OS files
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db

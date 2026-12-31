@@ -1,0 +1,6 @@
+.git/
+/src/
+.env*
+*.map
+*.log
+npm-debug.log*

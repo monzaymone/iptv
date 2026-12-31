@@ -1,0 +1,240 @@
+rules_version = '2';
+
+// ===============================================================
+// Assumed Data Model
+// ===============================================================
+//
+// This security rules file assumes the following data structures
+// matching /home/antigravity/streambox/firebase-blueprint.json:
+//
+// Note: No documents are read or written at /users/{userId}.
+// Only the three owner-private subcollections below are used.
+//
+// Collection: /users/{userId}/profiles/{profileId}
+// Entity: SyncedProfile (passwords are NEVER stored in Firestore)
+// Document ID: {profileId} (UUID string matching data.id)
+// Fields (exact set; required == allowed, no extra fields):
+//   - ownerId: string (required, immutable, 1..128 chars, == {userId}) - owning Firebase Auth UID
+//   - id: string (required, immutable, 1..128 chars, == {profileId}) - profile ID
+//   - name: string (required, 1..120 chars) - display name of the playlist profile
+//   - type: string (required, enum ['M3U_URL', 'XTREAM']) - playlist source type
+//   - url: string (required, 1..2048 chars, http:// or https:// URL) - playlist or server base URL
+//   - username: string (required, 0..200 chars) - Xtream username or empty string
+//   - epgUrl: string (required, 0..2048 chars, "" or http:// / https:// URL) - optional XMLTV URL
+//   - createdAt: int (required, immutable, >= 0) - Unix epoch millis when created
+//   - updatedAt: int (required, >= 0) - Unix epoch millis when last updated
+//
+// Collection: /users/{userId}/favorites/{favId}
+// Entity: SyncedFavorite
+// Document ID: {favId}
+// Fields (exact set; required == allowed, no extra fields):
+//   - ownerId: string (required, immutable, 1..128 chars, == {userId}) - owning Firebase Auth UID
+//   - profileId: string (required, immutable, 1..128 chars) - parent profile ID
+//   - kind: string (required, immutable, enum ['LIVE', 'MOVIE', 'SERIES']) - favorited item type
+//   - itemKey: string (required, immutable, 1..200 chars) - stable item key within profile
+//   - addedAt: int (required, >= 0) - Unix epoch millis when favorited
+//
+// Collection: /users/{userId}/progress/{progId}
+// Entity: SyncedProgress
+// Document ID: {progId}
+// Fields (exact set; required == allowed, no extra fields):
+//   - ownerId: string (required, immutable, 1..128 chars, == {userId}) - owning Firebase Auth UID
+//   - profileId: string (required, immutable, 1..128 chars) - parent profile ID
+//   - itemKey: string (required, immutable, 1..200 chars) - stable movie or episode key
+//   - kind: string (required, immutable, enum ['MOVIE', 'EPISODE']) - VOD item type
+//   - title: string (required, 1..300 chars) - display title of movie or episode
+//   - image: string (required, 0..2048 chars) - poster/thumbnail URL or empty string
+//   - seriesKey: string (required, 0..200 chars) - parent series key or empty string
+//   - positionMs: int (required, 0..864000000) - playback position in milliseconds
+//   - durationMs: int (required, 0..864000000) - total duration in milliseconds
+//   - updatedAt: int (required, >= 0) - Unix epoch millis when last updated
+//
+// Timestamp Note:
+//   createdAt, updatedAt, and addedAt are integer Unix epoch milliseconds
+//   (not Firestore timestamp objects) to match Android/web offline sync and
+//   firebase-blueprint.json. Firestore REST integerValue strings parse as int.
+//
+// ===============================================================
+// Access Matrix
+// ===============================================================
+//
+// Path                                 | Unauth | Other User | Owner (uid == userId)
+// -------------------------------------+--------+------------+----------------------
+// /users/{userId}                      | Deny   | Deny       | Deny
+// /users/{userId}/profiles/{profileId} | Deny   | Deny       | get, list, create*, update*, delete
+// /users/{userId}/favorites/{favId}    | Deny   | Deny       | get, list, create*, update*, delete
+// /users/{userId}/progress/{progId}    | Deny   | Deny       | get, list, create*, update*, delete
+// /{document=**} (all other paths)     | Deny   | Deny       | Deny
+//
+// * create/update strictly enforce exact schema, types, bounds, enums, URL
+//   scheme (where required), path ownership binding, and immutable fields.
+//
+// ===============================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+
+    // Check whether the request has an authenticated Firebase Auth identity.
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    // Check whether the authenticated caller owns the path userId.
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    // Validate that all required fields exist on the document map.
+    function hasRequiredFields(data, fields) {
+      return data.keys().hasAll(fields);
+    }
+
+    // Validate that no extraneous fields exist on the document map.
+    function hasOnlyAllowedFields(data, fields) {
+      return data.keys().hasOnly(fields);
+    }
+
+    // Enforce exact schema where required fields equal allowed fields.
+    function hasExactFields(data, fields) {
+      return hasRequiredFields(data, fields) &&
+             hasOnlyAllowedFields(data, fields);
+    }
+
+    // Validate that a value is a string within inclusive length bounds.
+    function isStringInRange(value, minLen, maxLen) {
+      return value is string &&
+             value.size() >= minLen &&
+             value.size() <= maxLen;
+    }
+
+    // Validate that a value is a 64-bit integer within inclusive numeric bounds.
+    function isIntInRange(value, minVal, maxVal) {
+      return value is int &&
+             value >= minVal &&
+             value <= maxVal;
+    }
+
+    // Validate that a value is a non-negative 64-bit integer.
+    function isNonNegativeInt(value) {
+      return value is int && value >= 0;
+    }
+
+    // Validate HTTP(S) URL with ASCII case-insensitive scheme and non-empty host char.
+    function isValidUrl(url) {
+      return url is string &&
+             (url.matches("^[hH][tT][tT][pP][sS]://[^ /]+.*") ||
+              url.matches("^[hH][tT][tT][pP]://[^ /]+.*"));
+    }
+
+    // Ensure specified immutable fields are unchanged relative to existing data.
+    function areImmutableFieldsUnchanged(fields) {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny(fields);
+    }
+
+    // ===============================================================
+    // Domain Validators (invoked in BOTH create and update rules)
+    // ===============================================================
+
+    // Validate a SyncedProfile document (strictly excludes password and extra keys).
+    function isValidSyncedProfile(data, userId, profileId) {
+      return hasExactFields(data, [
+               'ownerId', 'id', 'name', 'type', 'url',
+               'username', 'epgUrl', 'createdAt', 'updatedAt'
+             ]) &&
+             isStringInRange(data.ownerId, 1, 128) &&
+             data.ownerId == userId &&
+             isStringInRange(data.id, 1, 128) &&
+             data.id == profileId &&
+             isStringInRange(data.name, 1, 120) &&
+             data.type is string &&
+             data.type in ['M3U_URL', 'XTREAM'] &&
+             isStringInRange(data.url, 1, 2048) &&
+             isValidUrl(data.url) &&
+             isStringInRange(data.username, 0, 200) &&
+             isStringInRange(data.epgUrl, 0, 2048) &&
+             (data.epgUrl == "" || isValidUrl(data.epgUrl)) &&
+             isNonNegativeInt(data.createdAt) &&
+             isNonNegativeInt(data.updatedAt);
+    }
+
+    // Validate a SyncedFavorite document.
+    function isValidSyncedFavorite(data, userId) {
+      return hasExactFields(data, [
+               'ownerId', 'profileId', 'kind', 'itemKey', 'addedAt'
+             ]) &&
+             isStringInRange(data.ownerId, 1, 128) &&
+             data.ownerId == userId &&
+             isStringInRange(data.profileId, 1, 128) &&
+             data.kind is string &&
+             data.kind in ['LIVE', 'MOVIE', 'SERIES'] &&
+             isStringInRange(data.itemKey, 1, 200) &&
+             isNonNegativeInt(data.addedAt);
+    }
+
+    // Validate a SyncedProgress document.
+    function isValidSyncedProgress(data, userId) {
+      return hasExactFields(data, [
+               'ownerId', 'profileId', 'itemKey', 'kind', 'title',
+               'image', 'seriesKey', 'positionMs', 'durationMs', 'updatedAt'
+             ]) &&
+             isStringInRange(data.ownerId, 1, 128) &&
+             data.ownerId == userId &&
+             isStringInRange(data.profileId, 1, 128) &&
+             isStringInRange(data.itemKey, 1, 200) &&
+             data.kind is string &&
+             data.kind in ['MOVIE', 'EPISODE'] &&
+             isStringInRange(data.title, 1, 300) &&
+             isStringInRange(data.image, 0, 2048) &&
+             isStringInRange(data.seriesKey, 0, 200) &&
+             isIntInRange(data.positionMs, 0, 864000000) &&
+             isIntInRange(data.durationMs, 0, 864000000) &&
+             isNonNegativeInt(data.updatedAt);
+    }
+
+    // ===============================================================
+    // Owner-Private User Subcollections
+    // ===============================================================
+
+    match /users/{userId}/profiles/{profileId} {
+      allow get, list: if isOwner(userId);
+      allow create: if isOwner(userId) &&
+                       isValidSyncedProfile(request.resource.data, userId, profileId);
+      allow update: if isOwner(userId) &&
+                       isValidSyncedProfile(request.resource.data, userId, profileId) &&
+                       areImmutableFieldsUnchanged(['ownerId', 'id', 'createdAt']);
+      allow delete: if isOwner(userId);
+    }
+
+    match /users/{userId}/favorites/{favId} {
+      allow get, list: if isOwner(userId);
+      allow create: if isOwner(userId) &&
+                       isValidSyncedFavorite(request.resource.data, userId);
+      allow update: if isOwner(userId) &&
+                       isValidSyncedFavorite(request.resource.data, userId) &&
+                       areImmutableFieldsUnchanged(['ownerId', 'profileId', 'kind', 'itemKey']);
+      allow delete: if isOwner(userId);
+    }
+
+    match /users/{userId}/progress/{progId} {
+      allow get, list: if isOwner(userId);
+      allow create: if isOwner(userId) &&
+                       isValidSyncedProgress(request.resource.data, userId);
+      allow update: if isOwner(userId) &&
+                       isValidSyncedProgress(request.resource.data, userId) &&
+                       areImmutableFieldsUnchanged(['ownerId', 'profileId', 'itemKey', 'kind']);
+      allow delete: if isOwner(userId);
+    }
+
+    // ===============================================================
+    // Default Deny (all other paths)
+    // ===============================================================
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

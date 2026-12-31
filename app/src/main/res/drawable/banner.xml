@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 320x180dp Android TV / Fire TV home-screen banner -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="320dp"
+    android:height="180dp"
+    android:viewportWidth="320"
+    android:viewportHeight="180">
+    <!-- Deep midnight canvas -->
+    <path
+        android:fillColor="#FF0B0F17"
+        android:pathData="M0,0h320v180h-320z" />
+    <!-- Subtle diagonal geometric accent band -->
+    <path
+        android:fillColor="#FF11192B"
+        android:pathData="M180,0L320,0L320,180L110,180Z" />
+    <path
+        android:fillColor="#FF162447"
+        android:pathData="M245,0L320,0L320,180L185,180Z" />
+    <!-- Top accent glow line -->
+    <path
+        android:fillColor="#FF3D7BFF"
+        android:pathData="M0,0h320v3h-320z" />
+    <!-- Rounded TV mark icon centered-left -->
+    <path
+        android:fillColor="#FF1F4FC4"
+        android:pathData="M62,56h72a12,12 0,0 1,12 12v44a12,12 0,0 1,-12 12h-72a12,12 0,0 1,-12 -12v-44a12,12 0,0 1,12 -12z" />
+    <path
+        android:fillColor="#FF3D7BFF"
+        android:pathData="M60,52h72a12,12 0,0 1,12 12v44a12,12 0,0 1,-12 12h-72a12,12 0,0 1,-12 -12v-44a12,12 0,0 1,12 -12z" />
+    <!-- Play glyph -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M86,69L114,86L86,103Z" />
+    <!-- Stand base -->
+    <path
+        android:fillColor="#FF8AB4FF"
+        android:pathData="M78,128h36a2,2 0,0 1,2 2a2,2 0,0 1,-2 2h-36a2,2 0,0 1,-2 -2a2,2 0,0 1,2 -2z" />
+    <!-- Signal arcs suggesting live streaming -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M168,72 A20,20 0,0 1,168 100"
+        android:strokeWidth="4"
+        android:strokeLineCap="round"
+        android:strokeColor="#FF8AB4FF" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M179,61 A35,35 0,0 1,179 111"
+        android:strokeWidth="4"
+        android:strokeLineCap="round"
+        android:strokeColor="#FF3D7BFF" />
+    <!-- Clean horizontal bars echoing channel guide rows on the right -->
+    <path
+        android:fillColor="#FFE6EAF2"
+        android:pathData="M206,70h64a4,4 0,0 1,4 4a4,4 0,0 1,-4 4h-64a4,4 0,0 1,-4 -4a4,4 0,0 1,4 -4z" />
+    <path
+        android:fillColor="#FF3D7BFF"
+        android:pathData="M206,86h46a4,4 0,0 1,4 4a4,4 0,0 1,-4 4h-46a4,4 0,0 1,-4 -4a4,4 0,0 1,4 -4z" />
+    <path
+        android:fillColor="#FF8AB4FF"
+        android:pathData="M206,102h56a4,4 0,0 1,4 4a4,4 0,0 1,-4 4h-56a4,4 0,0 1,-4 -4a4,4 0,0 1,4 -4z" />
+</vector>
