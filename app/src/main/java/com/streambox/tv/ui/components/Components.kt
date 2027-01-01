@@ -30,6 +30,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -49,6 +50,7 @@ import androidx.tv.material3.Icon
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import coil.compose.SubcomposeAsyncImage
+import com.streambox.tv.ui.theme.SbBrushes
 import com.streambox.tv.ui.theme.SbColors
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -89,7 +91,10 @@ fun TvTextField(
                         .fillMaxWidth()
                         .clip(RoundedCornerShape(10.dp))
                         .background(if (focused) SbColors.SurfaceHigh else SbColors.Surface)
-                        .border(2.dp, if (focused) SbColors.Accent else Color(0xFF2A3346), RoundedCornerShape(10.dp))
+                        .let { mod ->
+                            if (focused) mod.border(2.dp, SbBrushes.AuroraSpectrum, RoundedCornerShape(10.dp))
+                            else mod.border(1.5.dp, SbColors.BorderSubtle, RoundedCornerShape(10.dp))
+                        }
                         .padding(horizontal = 16.dp, vertical = 12.dp),
                 ) {
                     if (value.isEmpty() && placeholder.isNotEmpty()) {
@@ -168,7 +173,7 @@ fun PosterCard(
             modifier = Modifier.fillMaxWidth().aspectRatio(aspect),
             shape = CardDefaults.shape(RoundedCornerShape(10.dp)),
             border = CardDefaults.border(
-                focusedBorder = Border(androidx.compose.foundation.BorderStroke(3.dp, SbColors.Accent), shape = RoundedCornerShape(10.dp)),
+                focusedBorder = Border(androidx.compose.foundation.BorderStroke(3.dp, SbBrushes.AuroraSpectrum), shape = RoundedCornerShape(10.dp)),
             ),
             scale = CardDefaults.scale(focusedScale = 1.06f),
         ) {
@@ -196,9 +201,14 @@ fun PosterCard(
 }
 
 @Composable
-fun ProgressLine(fraction: Float, modifier: Modifier = Modifier, height: Dp = 4.dp, color: Color = SbColors.Accent) {
+fun ProgressLine(
+    fraction: Float,
+    modifier: Modifier = Modifier,
+    height: Dp = 4.dp,
+    brush: Brush = SbBrushes.AuroraRibbon,
+) {
     Box(modifier.height(height).background(Color(0x66000000))) {
-        Box(Modifier.fillMaxHeight().fillMaxWidth(fraction.coerceIn(0f, 1f)).background(color))
+        Box(Modifier.fillMaxHeight().fillMaxWidth(fraction.coerceIn(0f, 1f)).background(brush))
     }
 }
 
@@ -230,18 +240,27 @@ fun EmptyState(
 
 @Composable
 fun SectionTitle(text: String, modifier: Modifier = Modifier) {
-    Text(
-        text,
-        style = MaterialTheme.typography.titleLarge,
-        color = SbColors.Text,
-        modifier = modifier.padding(bottom = 12.dp),
-    )
+    Row(modifier.padding(bottom = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+        Box(
+            Modifier
+                .width(3.5.dp)
+                .height(20.dp)
+                .clip(RoundedCornerShape(2.dp))
+                .background(SbBrushes.AuroraVertical),
+        )
+        Spacer(Modifier.width(10.dp))
+        Text(
+            text,
+            style = MaterialTheme.typography.titleLarge,
+            color = SbColors.Text,
+        )
+    }
 }
 
 @Composable
 fun LiveBadge() {
     Box(
-        Modifier.clip(RoundedCornerShape(4.dp)).background(SbColors.Live).padding(horizontal = 6.dp, vertical = 2.dp),
+        Modifier.clip(RoundedCornerShape(4.dp)).background(SbBrushes.LivePill).padding(horizontal = 6.dp, vertical = 2.dp),
     ) { Text("LIVE", color = Color.White, fontSize = 11.sp, style = MaterialTheme.typography.labelSmall) }
 }
 

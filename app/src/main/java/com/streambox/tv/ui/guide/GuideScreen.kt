@@ -45,6 +45,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.tv.material3.ClickableSurfaceDefaults
 import androidx.tv.material3.Icon
+import androidx.tv.material3.LocalContentColor
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Surface
 import androidx.tv.material3.Text
@@ -337,13 +338,20 @@ private fun GuideCell(
             containerColor = if (airing) SbColors.SurfaceHigh else SbColors.Surface,
             focusedContainerColor = SbColors.Accent,
             contentColor = SbColors.Text,
-            focusedContentColor = androidx.compose.ui.graphics.Color.White,
+            focusedContentColor = SbColors.OnAccent,
         ),
         scale = ClickableSurfaceDefaults.scale(focusedScale = 1f),
     ) {
         Column(Modifier.padding(horizontal = 8.dp, vertical = 6.dp).clip(RoundedCornerShape(4.dp))) {
             Text(title, style = MaterialTheme.typography.bodySmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            subtitle?.let { Text(it, style = MaterialTheme.typography.labelSmall, maxLines = 1, color = SbColors.TextDim) }
+            subtitle?.let {
+                Text(
+                    it,
+                    style = MaterialTheme.typography.labelSmall,
+                    maxLines = 1,
+                    color = LocalContentColor.current.copy(alpha = 0.75f),
+                )
+            }
         }
     }
 }

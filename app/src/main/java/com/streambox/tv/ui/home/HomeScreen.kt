@@ -2,6 +2,7 @@ package com.streambox.tv.ui.home
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -50,6 +51,8 @@ import androidx.tv.material3.rememberDrawerState
 import com.streambox.tv.Nav
 import com.streambox.tv.appContainer
 import com.streambox.tv.data.db.ProfileEntity
+import com.streambox.tv.ui.components.StreamBoxLogo
+import com.streambox.tv.ui.components.StreamBoxWordmark
 import com.streambox.tv.ui.components.touchClickable
 import com.streambox.tv.ui.guide.GuideScreen
 import com.streambox.tv.ui.library.FavoritesScreen
@@ -102,19 +105,21 @@ fun HomeScreen(nav: Nav, profileId: String) {
             Column(
                 Modifier
                     .fillMaxHeight()
-                    .background(SbColors.Background.copy(alpha = if (value == DrawerValue.Open) 1f else 0.85f))
+                    .background(SbColors.Background.copy(alpha = if (value == DrawerValue.Open) 0.96f else 0.82f))
+                    .border(width = 1.dp, color = SbColors.BorderSubtle.copy(alpha = 0.45f))
                     .padding(horizontal = 12.dp, vertical = 24.dp)
                     .selectableGroup(),
                 verticalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterVertically),
             ) {
                 if (value == DrawerValue.Open) {
-                    Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(start = 8.dp, bottom = 16.dp)) {
-                        Icon(Icons.Default.LiveTv, null, tint = SbColors.Accent, modifier = Modifier.size(28.dp))
-                        Spacer(Modifier.width(10.dp))
-                        Column {
-                            Text("StreamBox", style = MaterialTheme.typography.titleLarge)
-                            Text(profile?.name.orEmpty(), style = MaterialTheme.typography.bodySmall, color = SbColors.TextDim)
-                        }
+                    StreamBoxWordmark(
+                        subtitle = profile?.name.orEmpty(),
+                        logoSize = 36.dp,
+                        modifier = Modifier.padding(start = 6.dp, bottom = 18.dp),
+                    )
+                } else {
+                    Box(Modifier.padding(bottom = 18.dp).align(Alignment.CenterHorizontally)) {
+                        StreamBoxLogo(size = 32.dp)
                     }
                 }
                 Section.entries.forEach { s ->

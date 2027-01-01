@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Squircle outline -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M41,27 L67,27 A14,14 0,0 1,81 41 L81,67 A14,14 0,0 1,67 81 L41,81 A14,14 0,0 1,27 67 L27,41 A14,14 0,0 1,41 27 Z"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="2.8" />
+    <!-- Aurora wave arc -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M29,63 C39,47 49,64 62,46"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeLineCap="round"
+        android:strokeWidth="2.4" />
+    <!-- Play prism -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M47,42 L67.5,54 L47,66 Z" />
+    <!-- Polar star -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M71.5,32.5 L72.7,35.3 L75.5,36.5 L72.7,37.7 L71.5,40.5 L70.3,37.7 L67.5,36.5 L70.3,35.3 Z" />
+</vector>

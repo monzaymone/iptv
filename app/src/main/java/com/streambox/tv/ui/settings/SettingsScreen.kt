@@ -1,6 +1,7 @@
 package com.streambox.tv.ui.settings
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -44,6 +45,7 @@ import com.streambox.tv.data.repo.StreamFormat
 import com.streambox.tv.ui.components.KeyValueRow
 import com.streambox.tv.ui.components.ListItem
 import com.streambox.tv.ui.components.formatAgo
+import com.streambox.tv.ui.theme.SbBrushes
 import com.streambox.tv.ui.theme.SbColors
 import kotlinx.coroutines.launch
 
@@ -105,6 +107,7 @@ fun SettingsScreen(nav: Nav, profile: ProfileEntity) {
                 .padding(top = 48.dp)
                 .clip(RoundedCornerShape(16.dp))
                 .background(SbColors.Surface)
+                .border(1.dp, SbBrushes.AuroraGlassBorder, RoundedCornerShape(16.dp))
                 .padding(24.dp),
         ) {
             Text(profile.name, style = MaterialTheme.typography.titleLarge)

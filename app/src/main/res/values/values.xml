@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">StreamBox</string>
-    <color name="sb_background">#FF0B0F17</color>
-    <color name="sb_accent">#FF3D7BFF</color>
-    <color name="sb_accent_dark">#FF1F4FC4</color>
+    <color name="sb_background">#FF050814</color>
+    <color name="sb_accent">#FF00E5B0</color>
+    <color name="sb_accent_dark">#FF083B3A</color>
 
     <style name="Theme.StreamBox" parent="android:Theme.Material.NoActionBar">
         <item name="android:windowBackground">@color/sb_background</item>

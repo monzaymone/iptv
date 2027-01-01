@@ -6,6 +6,9 @@ import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.core.animateFloat
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -26,12 +29,10 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Cloud
-import androidx.compose.material.icons.filled.CloudDownload
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.ErrorOutline
 import androidx.compose.material.icons.filled.Folder
 import androidx.compose.material.icons.filled.Link
-import androidx.compose.material.icons.filled.LiveTv
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -43,6 +44,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.platform.LocalContext
@@ -53,6 +55,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import androidx.tv.material3.Border
 import androidx.tv.material3.ButtonDefaults
 import androidx.tv.material3.CardDefaults
 import androidx.tv.material3.Icon
@@ -70,8 +73,11 @@ import com.streambox.tv.data.xtream.XtreamClient
 import com.streambox.tv.ui.components.Button
 import com.streambox.tv.ui.components.Card
 import com.streambox.tv.ui.components.OutlinedButton
+import com.streambox.tv.ui.components.StreamBoxLogo
+import com.streambox.tv.ui.components.StreamBoxWordmark
 import com.streambox.tv.ui.components.TvTextField
 import com.streambox.tv.ui.components.formatAgo
+import com.streambox.tv.ui.theme.SbBrushes
 import com.streambox.tv.ui.theme.SbColors
 import kotlinx.coroutines.launch
 
@@ -89,7 +95,7 @@ fun ProfilesScreen(nav: Nav) {
 
     Column(Modifier.fillMaxSize().padding(horizontal = 48.dp, vertical = 32.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Icon(Icons.Default.LiveTv, null, tint = SbColors.Accent, modifier = Modifier.size(36.dp))
+            StreamBoxLogo(size = 42.dp)
             Spacer(Modifier.width(12.dp))
             Text("Who's watching?", style = MaterialTheme.typography.headlineMedium, color = SbColors.Text)
             Spacer(Modifier.weight(1f))
@@ -132,13 +138,17 @@ fun ProfilesScreen(nav: Nav) {
                     modifier = Modifier.height(150.dp).let { if (profiles.isEmpty()) it.focusRequester(firstFocus) else it },
                     shape = CardDefaults.shape(RoundedCornerShape(14.dp)),
                     colors = CardDefaults.colors(containerColor = SbColors.Surface),
+                    border = CardDefaults.border(
+                        border = Border(BorderStroke(1.dp, SbBrushes.AuroraGlassBorder), shape = RoundedCornerShape(14.dp)),
+                        focusedBorder = Border(BorderStroke(2.5.dp, SbBrushes.AuroraSpectrum), shape = RoundedCornerShape(14.dp)),
+                    ),
                 ) {
                     Column(
                         Modifier.fillMaxSize(),
                         horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.Center,
                     ) {
-                        Icon(Icons.Default.Add, null, modifier = Modifier.size(40.dp))
+                        Icon(Icons.Default.Add, null, tint = SbColors.Accent, modifier = Modifier.size(40.dp))
                         Spacer(Modifier.height(8.dp))
                         Text("Add playlist")
                     }
@@ -159,32 +169,39 @@ private fun ProfileCard(profile: ProfileEntity, modifier: Modifier, onClick: () 
         modifier = modifier.height(150.dp),
         shape = CardDefaults.shape(RoundedCornerShape(14.dp)),
         colors = CardDefaults.colors(containerColor = SbColors.Surface, focusedContainerColor = SbColors.SurfaceHigh),
+        border = CardDefaults.border(
+            border = Border(BorderStroke(1.dp, SbBrushes.AuroraGlassBorder), shape = RoundedCornerShape(14.dp)),
+            focusedBorder = Border(BorderStroke(2.5.dp, SbBrushes.AuroraSpectrum), shape = RoundedCornerShape(14.dp)),
+        ),
         scale = CardDefaults.scale(focusedScale = 1.05f),
     ) {
-        Column(Modifier.fillMaxSize().padding(18.dp)) {
-            Icon(
-                when (profile.type) {
-                    SourceType.XTREAM -> Icons.Default.Person
-                    SourceType.M3U_URL -> Icons.Default.Link
-                    SourceType.M3U_FILE -> Icons.Default.Folder
-                },
-                null,
-                tint = SbColors.Accent,
-            )
-            Spacer(Modifier.weight(1f))
-            Text(profile.name, style = MaterialTheme.typography.titleLarge, maxLines = 1)
-            Text(
-                when (profile.type) {
-                    SourceType.XTREAM -> "Xtream Codes"
-                    SourceType.M3U_URL -> "M3U playlist"
-                    SourceType.M3U_FILE -> "M3U file"
-                } + " · updated " + formatAgo(profile.lastRefreshed),
-                style = MaterialTheme.typography.bodySmall,
-                color = SbColors.TextDim,
-                maxLines = 1,
-            )
-            if (profile.needsPassword) {
-                Text("Password required", style = MaterialTheme.typography.bodySmall, color = SbColors.Gold)
+        Column(Modifier.fillMaxSize()) {
+            Box(Modifier.fillMaxWidth().height(3.dp).background(SbBrushes.AuroraRibbon))
+            Column(Modifier.fillMaxSize().padding(18.dp)) {
+                Icon(
+                    when (profile.type) {
+                        SourceType.XTREAM -> Icons.Default.Person
+                        SourceType.M3U_URL -> Icons.Default.Link
+                        SourceType.M3U_FILE -> Icons.Default.Folder
+                    },
+                    null,
+                    tint = SbColors.Accent,
+                )
+                Spacer(Modifier.weight(1f))
+                Text(profile.name, style = MaterialTheme.typography.titleLarge, maxLines = 1)
+                Text(
+                    when (profile.type) {
+                        SourceType.XTREAM -> "Xtream Codes"
+                        SourceType.M3U_URL -> "M3U playlist"
+                        SourceType.M3U_FILE -> "M3U file"
+                    } + " · updated " + formatAgo(profile.lastRefreshed),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = SbColors.TextDim,
+                    maxLines = 1,
+                )
+                if (profile.needsPassword) {
+                    Text("Password required", style = MaterialTheme.typography.bodySmall, color = SbColors.Gold)
+                }
             }
         }
     }
@@ -322,8 +339,8 @@ fun EditProfileScreen(nav: Nav, profileId: String?, canGoBack: Boolean) {
 
     Row(Modifier.fillMaxSize().padding(horizontal = 48.dp, vertical = 32.dp)) {
         Column(Modifier.width(270.dp).verticalScroll(rememberScrollState())) {
-            Icon(Icons.Default.LiveTv, null, tint = SbColors.Accent, modifier = Modifier.size(40.dp))
-            Spacer(Modifier.height(12.dp))
+            StreamBoxWordmark(logoSize = 42.dp)
+            Spacer(Modifier.height(14.dp))
             Text(if (vm.isEditing) "Edit playlist" else "Add a playlist", style = MaterialTheme.typography.headlineMedium, color = SbColors.Text)
             Spacer(Modifier.height(12.dp))
             Text(
@@ -427,7 +444,7 @@ private fun TypeButton(label: String, icon: androidx.compose.ui.graphics.vector.
     Button(
         onClick = onClick,
         modifier = modifier.fillMaxWidth().padding(vertical = 4.dp),
-        colors = if (selected) ButtonDefaults.colors(containerColor = SbColors.Accent, contentColor = androidx.compose.ui.graphics.Color.White)
+        colors = if (selected) ButtonDefaults.colors(containerColor = SbColors.Accent, contentColor = SbColors.OnAccent)
         else ButtonDefaults.colors(containerColor = SbColors.Surface, contentColor = SbColors.Text),
     ) {
         Icon(icon, null)
@@ -479,7 +496,7 @@ fun LoadingScreen(nav: Nav, profileId: String) {
                     LaunchedEffect(Unit) { runCatching { retryFocus.requestFocus() } }
                 }
                 else -> {
-                    Icon(Icons.Default.CloudDownload, null, tint = SbColors.Accent, modifier = Modifier.size(56.dp))
+                    StreamBoxLogo(size = 76.dp, animated = true)
                     Spacer(Modifier.height(16.dp))
                     Text("Loading your playlist", style = MaterialTheme.typography.headlineSmall)
                     Spacer(Modifier.height(8.dp))
@@ -504,11 +521,15 @@ private fun IndeterminateBar() {
         ),
         label = "x",
     )
-    Box(Modifier.width(360.dp).height(4.dp).padding(0.dp)) {
+    Box(Modifier.width(360.dp).height(5.dp).clip(RoundedCornerShape(3.dp))) {
         androidx.compose.foundation.Canvas(Modifier.fillMaxSize()) {
             drawRect(SbColors.SurfaceHigh)
-            val w = size.width * 0.3f
-            drawRect(SbColors.Accent, topLeft = androidx.compose.ui.geometry.Offset((size.width + w) * x - w, 0f), size = androidx.compose.ui.geometry.Size(w, size.height))
+            val w = size.width * 0.38f
+            drawRect(
+                brush = SbBrushes.AuroraSpectrum,
+                topLeft = androidx.compose.ui.geometry.Offset((size.width + w) * x - w, 0f),
+                size = androidx.compose.ui.geometry.Size(w, size.height),
+            )
         }
     }
 }

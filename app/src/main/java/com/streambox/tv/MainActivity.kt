@@ -12,6 +12,8 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.lifecycle.viewmodel.initializer
@@ -25,6 +27,8 @@ import androidx.navigation.navArgument
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import com.streambox.tv.ui.account.AccountScreen
+import com.streambox.tv.ui.components.AuroraBackdrop
+import com.streambox.tv.ui.components.StreamBoxWordmark
 import com.streambox.tv.ui.home.HomeScreen
 import com.streambox.tv.ui.player.PlayerScreen
 import com.streambox.tv.ui.profiles.EditProfileScreen
@@ -41,6 +45,7 @@ class MainActivity : ComponentActivity() {
         setContent {
             StreamBoxTheme {
                 Box(Modifier.fillMaxSize().background(SbColors.Background)) {
+                    AuroraBackdrop(Modifier.fillMaxSize())
                     AppNavHost()
                 }
             }
@@ -105,7 +110,7 @@ private fun AppNavHost() {
                 }
             }
             Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                Text("StreamBox", style = MaterialTheme.typography.displaySmall, color = SbColors.Text)
+                StreamBoxWordmark(logoSize = 56.dp, fontSize = 36.sp, animated = true)
             }
         }
         composable(Routes.PROFILES) { ProfilesScreen(nav) }

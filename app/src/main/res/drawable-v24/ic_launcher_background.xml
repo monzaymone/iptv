@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Deep Arctic midnight sky base -->
+    <path android:pathData="M0,0h108v108h-108z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="0"
+                android:startY="0"
+                android:endX="108"
+                android:endY="108">
+                <item android:offset="0" android:color="#FF040712" />
+                <item android:offset="0.55" android:color="#FF081226" />
+                <item android:offset="1" android:color="#FF0E0B29" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <!-- Boreal Mint-Emerald canopy glow (top-left) -->
+    <path android:pathData="M0,0h108v108h-108z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="radial"
+                android:centerX="22"
+                android:centerY="20"
+                android:gradientRadius="68">
+                <item android:offset="0" android:color="#5500F5A0" />
+                <item android:offset="0.5" android:color="#2200D9F5" />
+                <item android:offset="1" android:color="#00050814" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <!-- Glacial Cyan sweeping band -->
+    <path android:pathData="M0,38 C28,12 58,64 108,18 L108,76 C66,94 34,54 0,88 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="0"
+                android:startY="32"
+                android:endX="108"
+                android:endY="72">
+                <item android:offset="0" android:color="#2400F5A0" />
+                <item android:offset="0.48" android:color="#3000D9F5" />
+                <item android:offset="1" android:color="#2E8B5CF6" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <!-- Solar Violet-Magenta horizon glow (bottom-right) -->
+    <path android:pathData="M0,0h108v108h-108z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="radial"
+                android:centerX="88"
+                android:centerY="86"
+                android:gradientRadius="66">
+                <item android:offset="0" android:color="#4D8B5CF6" />
+                <item android:offset="0.45" android:color="#2AF43F8E" />
+                <item android:offset="1" android:color="#00050814" />
+            </gradient>
+        </aapt:attr>
+    </path>
+</vector>

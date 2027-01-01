@@ -6,22 +6,42 @@
   <title>StreamBox TV Companion</title>
   <style>
     :root {
-      --bg: #0B0F17;
-      --surface: #141A26;
-      --surface-high: #1E2636;
-      --border: #2A3346;
-      --accent: #3D7BFF;
-      --accent-hover: #538BFF;
-      --text: #E6EAF2;
-      --dim: #9AA4B8;
-      --success: #3DDC97;
-      --error: #FF6B6B;
+      color-scheme: dark;
+      --bg: #050814;
+      --surface: #0C1324;
+      --surface-high: #152038;
+      --border: #213152;
+      --mint: #00F5A0;
+      --cyan: #00D9F5;
+      --violet: #8B5CF6;
+      --magenta: #F43F8E;
+      --accent: #00E5B0;
+      --accent-hover: #26F7C7;
+      --on-accent: #031514;
+      --text: #EAF2FA;
+      --dim: #93A4BE;
+      --success: #00F5A0;
+      --error: #FF6B81;
+      --in-oklab: ;
+      --in-oklch: ;
+    }
+    @supports (background: linear-gradient(in oklab, white, black)) {
+      :root {
+        --in-oklab: in oklab;
+        --in-oklch: in oklch;
+      }
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
+      min-height: 100vh;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(60% 45% at 12% 0%, rgba(0, 245, 160, 0.14), transparent 70%),
+        radial-gradient(50% 42% at 54% -6%, rgba(0, 217, 245, 0.11), transparent 72%),
+        radial-gradient(55% 48% at 92% 18%, rgba(139, 92, 246, 0.13), rgba(244, 63, 142, 0.06) 45%, transparent 74%);
+      background-attachment: fixed;
       color: var(--text);
       line-height: 1.5;
     }
@@ -43,23 +63,31 @@
       gap: 12px;
     }
     .logo {
-      width: 40px;
-      height: 40px;
-      border-radius: 10px;
-      background: var(--accent);
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
       display: grid;
       place-items: center;
+      flex-shrink: 0;
     }
-    .logo svg { width: 22px; height: 22px; fill: #fff; }
-    h1 { margin: 0; font-size: 1.25rem; }
+    .logo svg { width: 44px; height: 44px; display: block; }
+    .wordmark-accent {
+      background: linear-gradient(to right var(--in-oklch), var(--mint), var(--cyan), var(--violet));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    h1 { margin: 0; font-size: 1.28rem; font-weight: 800; letter-spacing: -0.02em; }
     h2 { margin: 0 0 8px; font-size: 1.05rem; }
     .sub { color: var(--dim); font-size: 0.9rem; margin: 0; }
     .card {
-      background: var(--surface);
+      background: rgba(12, 19, 36, 0.88);
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: 16px;
       padding: 20px;
       margin-bottom: 20px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
+      backdrop-filter: blur(8px);
     }
     label {
       display: block;
@@ -72,35 +100,39 @@
       background: var(--bg);
       color: var(--text);
       border: 1px solid var(--border);
-      border-radius: 9px;
+      border-radius: 10px;
       padding: 11px 13px;
       font-size: 1rem;
       outline: none;
     }
-    input:focus, select:focus { border-color: var(--accent); }
+    input:focus, select:focus {
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 3px rgba(0, 217, 245, 0.16);
+    }
     .code-input {
       text-transform: uppercase;
       letter-spacing: 0.22em;
       font-size: 1.35rem;
       text-align: center;
       font-weight: 700;
+      color: var(--mint);
     }
     button, .btn-link {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      background: var(--accent);
-      color: #fff;
+      background: linear-gradient(120deg var(--in-oklab), var(--mint), var(--cyan));
+      color: var(--on-accent);
       border: none;
-      border-radius: 9px;
+      border-radius: 10px;
       padding: 11px 18px;
       font-size: 0.95rem;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
       text-decoration: none;
     }
-    button:hover, .btn-link:hover { background: var(--accent-hover); }
+    button:hover, .btn-link:hover { filter: brightness(1.08); }
     button:disabled { opacity: 0.55; cursor: not-allowed; }
     .btn-ghost {
       background: var(--surface-high);
@@ -110,7 +142,7 @@
     .btn-danger {
       background: transparent;
       color: var(--error);
-      border: 1px solid #4A2429;
+      border: 1px solid #4A242F;
       padding: 6px 12px;
       font-size: 0.85rem;
     }
@@ -123,8 +155,8 @@
       display: none;
     }
     .status.show { display: block; }
-    .status.ok { background: rgba(61,220,151,0.12); color: var(--success); border: 1px solid rgba(61,220,151,0.3); }
-    .status.err { background: rgba(255,107,107,0.12); color: var(--error); border: 1px solid rgba(255,107,107,0.3); }
+    .status.ok { background: rgba(0, 245, 160, 0.12); color: var(--success); border: 1px solid rgba(0, 245, 160, 0.3); }
+    .status.err { background: rgba(255, 107, 129, 0.12); color: var(--error); border: 1px solid rgba(255, 107, 129, 0.3); }
     .profile-item {
       display: flex;
       justify-content: space-between;
@@ -147,10 +179,37 @@
     <header>
       <div class="brand">
         <div class="logo" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+          <svg viewBox="0 0 100 100" fill="none">
+            <defs>
+              <linearGradient id="sb-rim" x1="10" y1="10" x2="90" y2="90" gradientUnits="userSpaceOnUse">
+                <stop offset="0" stop-color="#00F5A0"/>
+                <stop offset="0.38" stop-color="#00D9F5"/>
+                <stop offset="0.72" stop-color="#8B5CF6"/>
+                <stop offset="1" stop-color="#F43F8E"/>
+              </linearGradient>
+              <linearGradient id="sb-wave" x1="8" y1="60" x2="92" y2="24" gradientUnits="userSpaceOnUse">
+                <stop offset="0" stop-color="#00F5A0"/>
+                <stop offset="0.55" stop-color="#00D9F5"/>
+                <stop offset="1" stop-color="#8B5CF6"/>
+              </linearGradient>
+              <clipPath id="sb-clip">
+                <rect x="9" y="9" width="82" height="82" rx="22"/>
+              </clipPath>
+            </defs>
+            <rect x="8" y="8" width="84" height="84" rx="24" fill="#070E20" stroke="url(#sb-rim)" stroke-width="3.6"/>
+            <g clip-path="url(#sb-clip)">
+              <path d="M6 68 C24 38 44 72 64 38 C76 18 85 26 94 18 L94 94 L6 94 Z" fill="url(#sb-wave)" fill-opacity="0.28"/>
+              <path d="M6 57 C25 30 46 66 66 32 C76 16 85 24 94 16" stroke="url(#sb-wave)" stroke-width="4.5" stroke-linecap="round"/>
+              <path d="M6 76 C26 55 46 80 68 52 C78 40 86 44 94 36" stroke="#8B5CF6" stroke-opacity="0.8" stroke-width="3" stroke-linecap="round"/>
+            </g>
+            <path d="M38 32 L70 50 L47 50 Z" fill="#FFFFFF"/>
+            <path d="M38 68 L70 50 L47 50 Z" fill="#B3FFE8"/>
+            <path d="M38 32 L47 50 L38 68 Z" fill="#FFFFFF" fill-opacity="0.92"/>
+            <path d="M76 18 L78 22.8 L82.8 24.8 L78 26.8 L76 31.6 L74 26.8 L69.2 24.8 L74 22.8 Z" fill="#00F5A0"/>
+          </svg>
         </div>
         <div>
-          <h1>StreamBox TV</h1>
+          <h1>Stream<span class="wordmark-accent">Box</span> TV</h1>
           <p class="sub">Link your TV &amp; manage cloud playlists</p>
         </div>
       </div>

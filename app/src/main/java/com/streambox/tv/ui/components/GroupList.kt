@@ -14,6 +14,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.tv.material3.ListItemDefaults
+import androidx.tv.material3.LocalContentColor
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import com.streambox.tv.ui.theme.SbColors
@@ -47,10 +48,20 @@ fun GroupList(
                     onClick = { onSelect(g.id); onEnter() },
                     modifier = Modifier.onFocusChanged { if (it.isFocused && g.id != selected) onSelect(g.id) },
                     headlineContent = { Text(g.label, maxLines = 1, overflow = TextOverflow.Ellipsis) },
-                    trailingContent = { g.count?.let { Text("$it", style = MaterialTheme.typography.labelMedium, color = SbColors.TextDim) } },
+                    trailingContent = {
+                        g.count?.let {
+                            Text(
+                                "$it",
+                                style = MaterialTheme.typography.labelMedium,
+                                color = LocalContentColor.current.copy(alpha = 0.75f),
+                            )
+                        }
+                    },
                     colors = ListItemDefaults.colors(
                         selectedContainerColor = SbColors.AccentSoft,
+                        selectedContentColor = SbColors.Accent,
                         focusedContainerColor = SbColors.Accent,
+                        focusedContentColor = SbColors.OnAccent,
                     ),
                     scale = ListItemDefaults.scale(focusedScale = 1.02f),
                 )

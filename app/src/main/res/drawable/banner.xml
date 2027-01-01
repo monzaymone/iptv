@@ -1,61 +1,42 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- 320x180dp Android TV / Fire TV home-screen banner -->
+<!-- 320x180dp Android TV / Fire TV home-screen banner (API 23-safe fallback) -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="320dp"
     android:height="180dp"
     android:viewportWidth="320"
     android:viewportHeight="180">
-    <!-- Deep midnight canvas -->
+    <path android:fillColor="#FF050814" android:pathData="M0,0h320v180h-320z" />
+    <path android:fillColor="#FF092130" android:pathData="M0,98 C68,26 144,124 224,48 C264,10 296,24 320,8 L320,104 C264,132 184,78 104,142 C56,178 24,154 0,166 Z" />
+    <path android:fillColor="#FF121033" android:pathData="M210,180 L320,40 L320,180 Z" />
+    <path android:fillColor="#FF00F5A0" android:pathData="M0,0h110v3.5h-110z" />
+    <path android:fillColor="#FF00D9F5" android:pathData="M110,0h110v3.5h-110z" />
+    <path android:fillColor="#FF8B5CF6" android:pathData="M220,0h100v3.5h-100z" />
     <path
-        android:fillColor="#FF0B0F17"
-        android:pathData="M0,0h320v180h-320z" />
-    <!-- Subtle diagonal geometric accent band -->
+        android:fillColor="#FF070E20"
+        android:pathData="M62,49 L104,49 A20,20 0,0 1,124 69 L124,111 A20,20 0,0 1,104 131 L62,131 A20,20 0,0 1,42 111 L42,69 A20,20 0,0 1,62 49 Z"
+        android:strokeColor="#FF00F5A0"
+        android:strokeWidth="2.8" />
+    <path android:fillColor="#FFFFFFFF" android:pathData="M71.5,71.5 L104,90 L80,90 Z" />
+    <path android:fillColor="#FFB3FFE8" android:pathData="M71.5,108.5 L104,90 L80,90 Z" />
+    <path android:fillColor="#E8FFFFFF" android:pathData="M71.5,71.5 L80,90 L71.5,108.5 Z" />
     <path
-        android:fillColor="#FF11192B"
-        android:pathData="M180,0L320,0L320,180L110,180Z" />
-    <path
-        android:fillColor="#FF162447"
-        android:pathData="M245,0L320,0L320,180L185,180Z" />
-    <!-- Top accent glow line -->
-    <path
-        android:fillColor="#FF3D7BFF"
-        android:pathData="M0,0h320v3h-320z" />
-    <!-- Rounded TV mark icon centered-left -->
-    <path
-        android:fillColor="#FF1F4FC4"
-        android:pathData="M62,56h72a12,12 0,0 1,12 12v44a12,12 0,0 1,-12 12h-72a12,12 0,0 1,-12 -12v-44a12,12 0,0 1,12 -12z" />
-    <path
-        android:fillColor="#FF3D7BFF"
-        android:pathData="M60,52h72a12,12 0,0 1,12 12v44a12,12 0,0 1,-12 12h-72a12,12 0,0 1,-12 -12v-44a12,12 0,0 1,12 -12z" />
-    <!-- Play glyph -->
-    <path
-        android:fillColor="#FFFFFFFF"
-        android:pathData="M86,69L114,86L86,103Z" />
-    <!-- Stand base -->
-    <path
-        android:fillColor="#FF8AB4FF"
-        android:pathData="M78,128h36a2,2 0,0 1,2 2a2,2 0,0 1,-2 2h-36a2,2 0,0 1,-2 -2a2,2 0,0 1,2 -2z" />
-    <!-- Signal arcs suggesting live streaming -->
+        android:fillColor="#FF00F5A0"
+        android:pathData="M109,57 L110.8,61.2 L115,63 L110.8,64.8 L109,69 L107.2,64.8 L103,63 L107.2,61.2 Z" />
     <path
         android:fillColor="#00000000"
-        android:pathData="M168,72 A20,20 0,0 1,168 100"
-        android:strokeWidth="4"
+        android:pathData="M144,75 A22,22 0,0 1,144 105"
+        android:strokeColor="#FF00F5A0"
         android:strokeLineCap="round"
-        android:strokeColor="#FF8AB4FF" />
+        android:strokeWidth="3.5" />
     <path
         android:fillColor="#00000000"
-        android:pathData="M179,61 A35,35 0,0 1,179 111"
-        android:strokeWidth="4"
+        android:pathData="M156,63 A38,38 0,0 1,156 117"
+        android:strokeColor="#FF00D9F5"
         android:strokeLineCap="round"
-        android:strokeColor="#FF3D7BFF" />
-    <!-- Clean horizontal bars echoing channel guide rows on the right -->
-    <path
-        android:fillColor="#FFE6EAF2"
-        android:pathData="M206,70h64a4,4 0,0 1,4 4a4,4 0,0 1,-4 4h-64a4,4 0,0 1,-4 -4a4,4 0,0 1,4 -4z" />
-    <path
-        android:fillColor="#FF3D7BFF"
-        android:pathData="M206,86h46a4,4 0,0 1,4 4a4,4 0,0 1,-4 4h-46a4,4 0,0 1,-4 -4a4,4 0,0 1,4 -4z" />
-    <path
-        android:fillColor="#FF8AB4FF"
-        android:pathData="M206,102h56a4,4 0,0 1,4 4a4,4 0,0 1,-4 4h-56a4,4 0,0 1,-4 -4a4,4 0,0 1,4 -4z" />
+        android:strokeWidth="3.5" />
+    <path android:fillColor="#FFEAF2FA" android:pathData="M188,65 h82 a5,5 0,0 1,5 5 a5,5 0,0 1,-5 5 h-82 a5,5 0,0 1,-5 -5 a5,5 0,0 1,5 -5 z" />
+    <path android:fillColor="#FFF43F8E" android:pathData="M284,65 a5,5 0 1,1 0.01,0z" />
+    <path android:fillColor="#FF00D9F5" android:pathData="M188,86 h68 a4.5,4.5 0,0 1,4.5 4.5 a4.5,4.5 0,0 1,-4.5 4.5 h-68 a4.5,4.5 0,0 1,-4.5 -4.5 a4.5,4.5 0,0 1,4.5 -4.5 z" />
+    <path android:fillColor="#FF93A4BE" android:pathData="M188,107 h56 a4.5,4.5 0,0 1,4.5 4.5 a4.5,4.5 0,0 1,-4.5 4.5 h-56 a4.5,4.5 0,0 1,-4.5 -4.5 a4.5,4.5 0,0 1,4.5 -4.5 z" />
+    <path android:fillColor="#FF8B5CF6" android:pathData="M254,107 h30 a4.5,4.5 0,0 1,4.5 4.5 a4.5,4.5 0,0 1,-4.5 4.5 h-30 a4.5,4.5 0,0 1,-4.5 -4.5 a4.5,4.5 0,0 1,4.5 -4.5 z" />
 </vector>

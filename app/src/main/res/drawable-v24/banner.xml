@@ -1,0 +1,215 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 320x180dp Android TV / Fire TV home-screen banner (API 24+ Aurora gradients) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="320dp"
+    android:height="180dp"
+    android:viewportWidth="320"
+    android:viewportHeight="180">
+    <!-- Deep Arctic midnight sky -->
+    <path android:pathData="M0,0h320v180h-320z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="0"
+                android:startY="0"
+                android:endX="320"
+                android:endY="180">
+                <item android:offset="0" android:color="#FF040712" />
+                <item android:offset="0.55" android:color="#FF091326" />
+                <item android:offset="1" android:color="#FF110C2E" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Boreal Mint glow canopy top-left -->
+    <path android:pathData="M0,0h320v180h-320z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="radial"
+                android:centerX="78"
+                android:centerY="36"
+                android:gradientRadius="165">
+                <item android:offset="0" android:color="#4000F5A0" />
+                <item android:offset="0.5" android:color="#1A00D9F5" />
+                <item android:offset="1" android:color="#00050814" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Sweeping Aurora Borealis sky curtain -->
+    <path android:pathData="M0,98 C68,26 144,124 224,48 C264,10 296,24 320,8 L320,104 C264,132 184,78 104,142 C56,178 24,154 0,166 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="0"
+                android:startY="112"
+                android:endX="320"
+                android:endY="32">
+                <item android:offset="0" android:color="#2600F5A0" />
+                <item android:offset="0.45" android:color="#2E00D9F5" />
+                <item android:offset="0.78" android:color="#308B5CF6" />
+                <item android:offset="1" android:color="#22F43F8E" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Solar Violet-Magenta glow bottom-right -->
+    <path android:pathData="M0,0h320v180h-320z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="radial"
+                android:centerX="268"
+                android:centerY="148"
+                android:gradientRadius="155">
+                <item android:offset="0" android:color="#388B5CF6" />
+                <item android:offset="0.5" android:color="#1FF43F8E" />
+                <item android:offset="1" android:color="#00050814" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Subtle Arctic sky star specks -->
+    <path android:fillColor="#99FFFFFF" android:pathData="M34,26 a1.2,1.2 0 1,1 0.01,0z" />
+    <path android:fillColor="#66A6FBE6" android:pathData="M148,24 a1.4,1.4 0 1,1 0.01,0z" />
+    <path android:fillColor="#77FFFFFF" android:pathData="M214,32 a1.1,1.1 0 1,1 0.01,0z" />
+    <path android:fillColor="#66C4B5FD" android:pathData="M292,28 a1.5,1.5 0 1,1 0.01,0z" />
+    <path android:fillColor="#55FFFFFF" android:pathData="M242,152 a1.2,1.2 0 1,1 0.01,0z" />
+
+    <!-- Top iridescent Aurora accent ribbon -->
+    <path android:pathData="M0,0h320v3.5h-320z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="0"
+                android:startY="0"
+                android:endX="320"
+                android:endY="0">
+                <item android:offset="0" android:color="#FF00F5A0" />
+                <item android:offset="0.38" android:color="#FF00D9F5" />
+                <item android:offset="0.72" android:color="#FF8B5CF6" />
+                <item android:offset="1" android:color="#FFF43F8E" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Aurora Prism Emblem (centered-left, 82x82 squircle at x=42..124, y=49..131) -->
+    <path
+        android:fillColor="#EE070E20"
+        android:pathData="M62,49 L104,49 A20,20 0,0 1,124 69 L124,111 A20,20 0,0 1,104 131 L62,131 A20,20 0,0 1,42 111 L42,69 A20,20 0,0 1,62 49 Z" />
+
+    <group>
+        <clip-path android:pathData="M62,50.5 L104,50.5 A18.5,18.5 0,0 1,122.5 69 L122.5,111 A18.5,18.5 0,0 1,104 129.5 L62,129.5 A18.5,18.5 0,0 1,43.5 111 L43.5,69 A18.5,18.5 0,0 1,62 50.5 Z" />
+        <path android:pathData="M42,102 C56,74 74,108 94,76 C106,56 116,64 125,54 L125,132 L42,132 Z">
+            <aapt:attr name="android:fillColor">
+                <gradient
+                    android:type="linear"
+                    android:startX="42"
+                    android:startY="82"
+                    android:endX="124"
+                    android:endY="124">
+                    <item android:offset="0" android:color="#4D00F5A0" />
+                    <item android:offset="0.5" android:color="#4000D9F5" />
+                    <item android:offset="1" android:color="#4D8B5CF6" />
+                </gradient>
+            </aapt:attr>
+        </path>
+        <path
+            android:fillColor="#00000000"
+            android:pathData="M42,92 C60,66 76,102 98,68 C108,52 117,60 125,52"
+            android:strokeLineCap="round"
+            android:strokeWidth="3.8">
+            <aapt:attr name="android:strokeColor">
+                <gradient
+                    android:type="linear"
+                    android:startX="42"
+                    android:startY="90"
+                    android:endX="124"
+                    android:endY="52">
+                    <item android:offset="0" android:color="#FF00F5A0" />
+                    <item android:offset="0.55" android:color="#FF00D9F5" />
+                    <item android:offset="1" android:color="#FF8B5CF6" />
+                </gradient>
+            </aapt:attr>
+        </path>
+    </group>
+
+    <!-- Iridescent border around emblem -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M62,49 L104,49 A20,20 0,0 1,124 69 L124,111 A20,20 0,0 1,104 131 L62,131 A20,20 0,0 1,42 111 L42,69 A20,20 0,0 1,62 49 Z"
+        android:strokeWidth="2.8">
+        <aapt:attr name="android:strokeColor">
+            <gradient
+                android:type="linear"
+                android:startX="42"
+                android:startY="49"
+                android:endX="124"
+                android:endY="131">
+                <item android:offset="0" android:color="#FF00F5A0" />
+                <item android:offset="0.38" android:color="#FF00D9F5" />
+                <item android:offset="0.72" android:color="#FF8B5CF6" />
+                <item android:offset="1" android:color="#FFF43F8E" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- 3D Faceted Play Prism inside emblem -->
+    <path android:fillColor="#66020612" android:pathData="M71.5,73.5 L104,92 L71.5,110.5 Z" />
+    <path android:fillColor="#FFFFFFFF" android:pathData="M71.5,71.5 L104,90 L80,90 Z" />
+    <path android:fillColor="#FFB3FFE8" android:pathData="M71.5,108.5 L104,90 L80,90 Z" />
+    <path android:fillColor="#E8FFFFFF" android:pathData="M71.5,71.5 L80,90 L71.5,108.5 Z" />
+
+    <!-- Polar star spark -->
+    <path
+        android:fillColor="#FF00F5A0"
+        android:pathData="M109,57 L110.8,61.2 L115,63 L110.8,64.8 L109,69 L107.2,64.8 L103,63 L107.2,61.2 Z" />
+
+    <!-- Live signal arcs radiating into guide rows -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M144,75 A22,22 0,0 1,144 105"
+        android:strokeColor="#FF00F5A0"
+        android:strokeLineCap="round"
+        android:strokeWidth="3.5" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M156,63 A38,38 0,0 1,156 117"
+        android:strokeColor="#FF00D9F5"
+        android:strokeLineCap="round"
+        android:strokeWidth="3.5" />
+
+    <!-- Right-side glowing Aurora channel guide motif -->
+    <!-- Row 1: crisp white title bar + live magenta dot -->
+    <path
+        android:fillColor="#FFEAF2FA"
+        android:pathData="M188,65 h82 a5,5 0,0 1,5 5 a5,5 0,0 1,-5 5 h-82 a5,5 0,0 1,-5 -5 a5,5 0,0 1,5 -5 z" />
+    <path
+        android:fillColor="#FFF43F8E"
+        android:pathData="M284,65 a5,5 0 1,1 0.01,0z" />
+    <!-- Row 2: Aurora ribbon progress bar -->
+    <path
+        android:fillColor="#33213152"
+        android:pathData="M188,86 h96 a4.5,4.5 0,0 1,4.5 4.5 a4.5,4.5 0,0 1,-4.5 4.5 h-96 a4.5,4.5 0,0 1,-4.5 -4.5 a4.5,4.5 0,0 1,4.5 -4.5 z" />
+    <path android:pathData="M188,86 h68 a4.5,4.5 0,0 1,4.5 4.5 a4.5,4.5 0,0 1,-4.5 4.5 h-68 a4.5,4.5 0,0 1,-4.5 -4.5 a4.5,4.5 0,0 1,4.5 -4.5 z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="183.5"
+                android:startY="90.5"
+                android:endX="260.5"
+                android:endY="90.5">
+                <item android:offset="0" android:color="#FF00F5A0" />
+                <item android:offset="0.55" android:color="#FF00D9F5" />
+                <item android:offset="1" android:color="#FF8B5CF6" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <!-- Row 3: subtle violet-blue guide bar -->
+    <path
+        android:fillColor="#AA93A4BE"
+        android:pathData="M188,107 h56 a4.5,4.5 0,0 1,4.5 4.5 a4.5,4.5 0,0 1,-4.5 4.5 h-56 a4.5,4.5 0,0 1,-4.5 -4.5 a4.5,4.5 0,0 1,4.5 -4.5 z" />
+    <path
+        android:fillColor="#778B5CF6"
+        android:pathData="M254,107 h30 a4.5,4.5 0,0 1,4.5 4.5 a4.5,4.5 0,0 1,-4.5 4.5 h-30 a4.5,4.5 0,0 1,-4.5 -4.5 a4.5,4.5 0,0 1,4.5 -4.5 z" />
+</vector>

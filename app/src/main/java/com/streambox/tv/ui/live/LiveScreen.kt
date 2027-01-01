@@ -1,6 +1,7 @@
 package com.streambox.tv.ui.live
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -59,6 +60,7 @@ import com.streambox.tv.ui.components.ListItem
 import com.streambox.tv.ui.components.ProgressLine
 import com.streambox.tv.ui.components.formatClock
 import com.streambox.tv.ui.components.withTicker
+import com.streambox.tv.ui.theme.SbBrushes
 import com.streambox.tv.ui.theme.SbColors
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -250,6 +252,7 @@ private fun ChannelInfoPanel(channel: StreamEntity?, nowNext: Pair<EpgProgramEnt
             .padding(top = 44.dp, bottom = 24.dp)
             .clip(RoundedCornerShape(16.dp))
             .background(SbColors.Surface)
+            .border(1.dp, SbBrushes.AuroraGlassBorder, RoundedCornerShape(16.dp))
             .padding(20.dp),
     ) {
         if (channel == null) {

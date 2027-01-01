@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Frosted dark glass squircle (strictly within 66dp circular adaptive safe zone) -->
+    <path
+        android:fillColor="#EB070E20"
+        android:pathData="M41,27 L67,27 A14,14 0,0 1,81 41 L81,67 A14,14 0,0 1,67 81 L41,81 A14,14 0,0 1,27 67 L27,41 A14,14 0,0 1,41 27 Z" />
+
+    <!-- Clipped Aurora Borealis flowing silk waves inside the squircle -->
+    <group>
+        <clip-path android:pathData="M41,28 L67,28 A13,13 0,0 1,80 41 L80,67 A13,13 0,0 1,67 80 L41,80 A13,13 0,0 1,28 67 L28,41 A13,13 0,0 1,41 28 Z" />
+
+        <!-- Subtle interior radial mint aura -->
+        <path android:pathData="M27,27h54v54h-54z">
+            <aapt:attr name="android:fillColor">
+                <gradient
+                    android:type="radial"
+                    android:centerX="34"
+                    android:centerY="34"
+                    android:gradientRadius="42">
+                    <item android:offset="0" android:color="#3800F5A0" />
+                    <item android:offset="1" android:color="#00070E20" />
+                </gradient>
+            </aapt:attr>
+        </path>
+
+        <!-- Sweeping translucent aurora silk curtain -->
+        <path android:pathData="M26,64 C36,44 48,66 61,44 C69,31 76,37 82,31 L82,82 L26,82 Z">
+            <aapt:attr name="android:fillColor">
+                <gradient
+                    android:type="linear"
+                    android:startX="28"
+                    android:startY="46"
+                    android:endX="80"
+                    android:endY="76">
+                    <item android:offset="0" android:color="#5200F5A0" />
+                    <item android:offset="0.45" android:color="#4000D9F5" />
+                    <item android:offset="0.8" android:color="#4D8B5CF6" />
+                    <item android:offset="1" android:color="#38F43F8E" />
+                </gradient>
+            </aapt:attr>
+        </path>
+
+        <!-- Upper luminous aurora ribbon crest -->
+        <path
+            android:fillColor="#00000000"
+            android:pathData="M26,57 C38,39 49,62 63,40 C70,30 77,35 82,30"
+            android:strokeLineCap="round"
+            android:strokeWidth="2.8">
+            <aapt:attr name="android:strokeColor">
+                <gradient
+                    android:type="linear"
+                    android:startX="26"
+                    android:startY="54"
+                    android:endX="82"
+                    android:endY="30">
+                    <item android:offset="0" android:color="#FF00F5A0" />
+                    <item android:offset="0.55" android:color="#FF00D9F5" />
+                    <item android:offset="1" android:color="#FF8B5CF6" />
+                </gradient>
+            </aapt:attr>
+        </path>
+
+        <!-- Lower secondary aurora wave -->
+        <path
+            android:fillColor="#00000000"
+            android:pathData="M26,71 C38,57 50,74 66,55 C72,48 77,50 82,45"
+            android:strokeLineCap="round"
+            android:strokeWidth="2.0">
+            <aapt:attr name="android:strokeColor">
+                <gradient
+                    android:type="linear"
+                    android:startX="26"
+                    android:startY="70"
+                    android:endX="82"
+                    android:endY="46">
+                    <item android:offset="0" android:color="#CC00D9F5" />
+                    <item android:offset="0.55" android:color="#CC8B5CF6" />
+                    <item android:offset="1" android:color="#CCF43F8E" />
+                </gradient>
+            </aapt:attr>
+        </path>
+    </group>
+
+    <!-- Iridescent squircle border rim -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M41,27 L67,27 A14,14 0,0 1,81 41 L81,67 A14,14 0,0 1,67 81 L41,81 A14,14 0,0 1,27 67 L27,41 A14,14 0,0 1,41 27 Z"
+        android:strokeWidth="1.9">
+        <aapt:attr name="android:strokeColor">
+            <gradient
+                android:type="linear"
+                android:startX="27"
+                android:startY="27"
+                android:endX="81"
+                android:endY="81">
+                <item android:offset="0" android:color="#FF00F5A0" />
+                <item android:offset="0.38" android:color="#FF00D9F5" />
+                <item android:offset="0.72" android:color="#FF8B5CF6" />
+                <item android:offset="1" android:color="#FFF43F8E" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Subtle drop shadow behind Play Prism -->
+    <path
+        android:fillColor="#66020612"
+        android:pathData="M46.5,43.2 L68,55.7 L46.5,68.2 Z" />
+
+    <!-- 3D Faceted Play Prism (upper crystal facet) -->
+    <path android:pathData="M46.5,41.5 L68,54 L52.5,54 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="46.5"
+                android:startY="41.5"
+                android:endX="68"
+                android:endY="54">
+                <item android:offset="0" android:color="#FFFFFFFF" />
+                <item android:offset="1" android:color="#FFD8FAFF" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- 3D Faceted Play Prism (lower ice facet) -->
+    <path android:pathData="M46.5,66.5 L68,54 L52.5,54 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="46.5"
+                android:startY="66.5"
+                android:endX="68"
+                android:endY="54">
+                <item android:offset="0" android:color="#FFB3FFE8" />
+                <item android:offset="1" android:color="#FF8BE4FF" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- 3D Faceted Play Prism (inner left spine facet) -->
+    <path
+        android:fillColor="#E8FFFFFF"
+        android:pathData="M46.5,41.5 L52.5,54 L46.5,66.5 Z" />
+
+    <!-- 4-point Polar Star spark -->
+    <path
+        android:fillColor="#FF00F5A0"
+        android:pathData="M71.5,32.5 L72.7,35.3 L75.5,36.5 L72.7,37.7 L71.5,40.5 L70.3,37.7 L67.5,36.5 L70.3,35.3 Z" />
+</vector>
